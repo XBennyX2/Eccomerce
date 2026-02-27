@@ -1,0 +1,32 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Images for {{ product.name }}</h2>
+
+    <a href="{% url 'product_image_create' product.id %}" class="btn btn-success btn-sm mb-2">
+        Add New Image
+    </a>
+
+    <hr>
+
+    {% for image in images %}
+        <div class="mb-3">
+            <img src="{{ image.image.url }}" width="150" class="img-thumbnail">
+
+            {% if image.is_main %}
+                <p><strong>Main Image</strong></p>
+            {% endif %}
+
+            <p>{{ image.alt_text }}</p>
+
+            <a href="{% url 'product_image_update' image.id %}" class="btn btn-primary btn-sm">Edit</a>
+            <a href="{% url 'product_image_delete' image.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+    {% empty %}
+        <p>No images yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary mt-4">Back to Dashboard</a>
+</div>
+{% endblock %}
